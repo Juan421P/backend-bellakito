@@ -1,0 +1,18 @@
+import express from 'express';
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import appointment from './src/routes/appointment.js';
+import equipment from './src/routes/equipment.js';
+import patient from './src/routes/patient.js';
+import record from './src/routes/record.js';
+import specialty from './src/routes/specialty.js';
+const app = express();
+app.use(express.json());
+app.use(cookieParser());
+app.use(cors({ origin: ['http://localhost:5173', 'http://localhost:5174'] }));
+app.use('/api/appointment', appointment);
+app.use('/api/equipment', equipment);
+app.use('/api/patient', patient);
+app.use('/api/record', record);
+app.use('/api/specialty', specialty);
+export default app;

@@ -1,0 +1,14 @@
+import express from 'express';
+import controller from '../controllers/patient.js';
+import cloudinary from '../utils/cloudinary.js';
+const patient = express.Router();
+patient.route('/').get(controller.get);
+patient.route('/register').post(cloudinary.single('photo'), controller.register);
+patient.route('/verify').post(controller.verify);
+patient.route('/login').post(controller.login);
+patient.route('/logout').post(controller.logout);
+patient.route('/password-recovery/request-code').post(controller.password_recovery.request_code);
+patient.route('/password-recovery/verify-code').post(controller.password_recovery.verify_code);
+patient.route('/password-recovery/change-password').post(controller.password_recovery.change_password);
+patient.route('/:id').put(cloudinary.single('photo'), controller.put).delete(controller.delete);
+export default patient;
